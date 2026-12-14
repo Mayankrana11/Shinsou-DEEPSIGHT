@@ -237,6 +237,8 @@ export const App: React.FC = () => {
       setEngineError(null);
       setLiveLines([]);
       setLiveDepth(0);
+      setLiveNodes(undefined);
+      setLiveNps(undefined);
 
       const adapter = createEngineAdapter(engineConfig.backend);
       setEngineLabel(adapter.displayName);

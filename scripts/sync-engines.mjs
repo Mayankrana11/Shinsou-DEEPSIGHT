@@ -61,19 +61,18 @@ self.onmessage = async (event) => {
 `;
 fs.writeFileSync(path.join(shinsouDest, 'deepsight-worker.js'), deepsightShinsouWorker, 'utf8');
 
-// 2. Sync Full Stockfish 19 Single-Threaded WASM (full NNUE) from node_modules/stockfish/bin -> public/stockfish/
+// 2. Sync Stockfish 19 Single-Threaded WASM builds from node_modules/stockfish/bin -> public/stockfish/
+//    - Full NNUE (`stockfish-19-single.*`, 99 MB): default on Desktop & Android
+//    - Lite NNUE (`stockfish-19-lite-single.*`, 1.84 MB): automatic iOS WebKit / low-RAM fallback
 const sfSrc = path.join(rootDir, 'node_modules', 'stockfish', 'bin');
 const sfDest = path.join(rootDir, 'public', 'stockfish');
 
-// Clean up any leftover Lite Stockfish binaries so dist/ only ships Full Stockfish 19 WASM
-for (const stale of ['stockfish-19-lite-single.js', 'stockfish-19-lite-single.wasm']) {
-  const stalePath = path.join(sfDest, stale);
-  if (fs.existsSync(stalePath)) {
-    fs.unlinkSync(stalePath);
-  }
-}
-
-const sfFiles = ['stockfish-19-single.js', 'stockfish-19-single.wasm'];
+const sfFiles = [
+  'stockfish-19-single.js',
+  'stockfish-19-single.wasm',
+  'stockfish-19-lite-single.js',
+  'stockfish-19-lite-single.wasm',
+];
 let sfCount = 0;
 for (const file of sfFiles) {
   if (copyFileSafe(path.join(sfSrc, file), path.join(sfDest, file))) {
@@ -82,5 +81,5 @@ for (const file of sfFiles) {
 }
 
 console.log(
-  `[sync-engines] Ready: Shinsou WASM (${shinsouCount}/${shinsouFiles.length} files from shinsou/), Full Stockfish 19 WASM (${sfCount}/${sfFiles.length} files).`
+  `[sync-engines] Ready: Shinsou WASM (${shinsouCount}/${shinsouFiles.length} files from shinsou/), Stockfish 19 Full + iOS Lite WASM (${sfCount}/${sfFiles.length} files).`
 );
