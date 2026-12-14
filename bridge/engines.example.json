@@ -1,0 +1,31 @@
+{
+  "engines": [
+    {
+      "id": "stockfish-native",
+      "name": "Stockfish Native (.exe)",
+      "path": "C:\\ChessEngines\\stockfish\\stockfish-windows-x86-64-avx2.exe",
+      "args": [],
+      "defaultOptions": {
+        "Threads": 4,
+        "Hash": 256
+      }
+    },
+    {
+      "id": "torch-local",
+      "name": "Torch / Custom UCI (.exe)",
+      "path": "C:\\ChessEngines\\torch\\torch.exe",
+      "args": [],
+      "defaultOptions": {
+        "Threads": 4,
+        "Hash": 256
+      }
+    },
+    {
+      "id": "shinsou-native",
+      "name": "Shinsou Native CLI (.exe)",
+      "path": "C:\\ChessEngines\\shinsou\\shinsou.exe",
+      "args": [],
+      "defaultOptions": {}
+    }
+  ]
+}
