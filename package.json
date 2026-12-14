@@ -1,0 +1,34 @@
+{
+  "name": "shinsou-deepsight",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shinsou DeepSight — Deeper-layer chess analysis engine studio with Japanese Sakura aesthetic, Shinsou WASM, Stockfish 19 WASM, and Local UCI Engine Bridge.",
+  "scripts": {
+    "setup:engines": "node scripts/sync-engines.mjs",
+    "dev": "node scripts/sync-engines.mjs && vite",
+    "build": "node scripts/sync-engines.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bridge": "node bridge/server.mjs"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "stockfish": "^19.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3",
+    "ws": "^8.18.2"
+  }
+}
