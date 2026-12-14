@@ -64,7 +64,19 @@ export const VISUAL_ASSETS = {
     stockfish: undefined as string | undefined, // '/assets/engines/stockfish.svg' (96x96)
     local: undefined as string | undefined, // '/assets/engines/local-uci.svg' (96x96)
   },
-  classificationBadges: {} as Partial<Record<MoveClassification, string>>,
+  classificationBadges: {
+    book: '/moves/book.png',
+    brilliant: '/moves/brilliant.png',
+    great: '/moves/great.png',
+    best: '/moves/best.png',
+    excellent: '/moves/excellent.png',
+    good: '/moves/good.png',
+    forced: '/moves/forced.png',
+    inaccuracy: '/moves/inaccuracy.png',
+    mistake: '/moves/mistake.png',
+    miss: '/moves/miss.png',
+    blunder: '/moves/blunder.png',
+  } as Partial<Record<MoveClassification, string>>,
 };
 
 export const BOARD_THEMES: Record<BoardThemeId, BoardThemeDefinition> = {

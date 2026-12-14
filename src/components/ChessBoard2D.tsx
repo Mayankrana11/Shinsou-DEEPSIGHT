@@ -231,6 +231,39 @@ export const ChessBoard2D: React.FC<ChessBoard2DProps> = ({
     return [...(showArrows ? engineArrows : []), ...userArrows];
   }, [engineArrows, showArrows, userArrows]);
 
+  // Compute Chess.com-accurate top-right badge position on the board overlay layer
+  // (~43% of a square = 5.375% of full board width), straddling the top-right corner of the
+  // destination square on interior squares and staying cleanly inside the board on top/right edges.
+  const boardBadgePosition = useMemo<React.CSSProperties | null>(() => {
+    if (!classificationBadge) return null;
+    const sq = classificationBadge.square;
+    if (!sq || sq.length < 2) return null;
+    const fileIdx = FILES.indexOf(sq[0] as (typeof FILES)[number]);
+    const rankIdx = RANKS.indexOf(sq[1] as (typeof RANKS)[number]);
+    if (fileIdx < 0 || rankIdx < 0) return null;
+
+    const col = orientation === 'w' ? fileIdx : 7 - fileIdx;
+    const row = orientation === 'w' ? rankIdx : 7 - rankIdx;
+
+    const badgePct = 5.35; // 42.8% of one square (12.5% * 0.428) — matches Chess.com review circle
+    const overhang = 1.65; // ~13% of a square overhanging past top-right corner like Chess.com
+
+    // Top-right corner of the target square is at (x = (col + 1) * 12.5, y = row * 12.5)
+    let leftPct = (col + 1) * 12.5 - badgePct + overhang;
+    let topPct = row * 12.5 - overhang;
+
+    // Keep badge completely inside board edges on rank 8 / file h (or flipped rank 1 / file a)
+    leftPct = Math.min(100 - badgePct - 0.35, Math.max(0.35, leftPct));
+    topPct = Math.max(0.35, Math.min(100 - badgePct - 0.35, topPct));
+
+    return {
+      left: `${leftPct}%`,
+      top: `${topPct}%`,
+      width: `${badgePct}%`,
+      height: `${badgePct}%`,
+    };
+  }, [classificationBadge, orientation]);
+
   return (
     <div
       ref={boardRef}
@@ -253,10 +286,6 @@ export const ChessBoard2D: React.FC<ChessBoard2DProps> = ({
             const legalInfo = legalTargets.get(square);
             const isUserHighlighted = userHighlights.has(square);
             const isDragSource = dragState?.from === square;
-            const showBadge =
-              classificationBadge !== null &&
-              classificationBadge !== undefined &&
-              classificationBadge.square === square;
 
             const bgTexture = isLight ? theme.lightTextureUrl : theme.darkTextureUrl;
 
@@ -330,16 +359,20 @@ export const ChessBoard2D: React.FC<ChessBoard2DProps> = ({
                     <ChessPiece piece={piece} pieceSet={pieceSet} />
                   </div>
                 )}
-
-                {/* Move classification overlay badge on destination square */}
-                {showBadge && classificationBadge && (
-                  <ClassificationBadge type={classificationBadge.type} variant="board" />
-                )}
               </div>
             );
           })
         )}
       </div>
+
+      {/* Top-layer Move Classification Badge (Chess.com-style top-right circle, never obscured by adjacent squares) */}
+      {classificationBadge && boardBadgePosition && (
+        <ClassificationBadge
+          type={classificationBadge.type}
+          variant="board"
+          style={boardBadgePosition}
+        />
+      )}
 
       {/* SVG Arrow Layer (Evaluation Best Moves + User Right-Click Arrows) */}
       <svg className="board-arrows-svg" viewBox="0 0 100 100" aria-hidden="true">

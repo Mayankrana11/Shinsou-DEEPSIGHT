@@ -551,22 +551,41 @@ dialog.sakura-dialog::backdrop {
 
 .board-classification-badge {
   position: absolute;
-  top: 2px;
-  right: 2px;
-  width: clamp(20px, 2.8vw, 27px);
-  height: clamp(20px, 2.8vw, 27px);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(9px, 1.25vw, 12px);
+  font-size: clamp(10px, 1.35vw, 13px);
   font-weight: 800;
   line-height: 1;
-  z-index: 8;
+  z-index: 10;
   border: 2px solid #16111d;
   box-shadow: 0 2px 9px rgba(0, 0, 0, 0.55);
   pointer-events: none;
   animation: badgePop 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.board-classification-badge.board-badge-img {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+
+.move-badge-img {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+.move-badge-img.stat-badge-img {
+  width: 20px;
+  height: 20px;
 }
 
 @keyframes badgePop {
